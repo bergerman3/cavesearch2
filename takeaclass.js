@@ -175,8 +175,11 @@ let playerIdea = function(){
       if(l&&b||r&&b||m&&b||m2&&l||m2&&r){
         if(momentum>=500){
           rock.hp-=round(momentum/100)
-          this.velocity[0] /= sqrt(2)
-          this.velocity[1] /= sqrt(2)
+          this.velocity[0] /= sqrt(1.5)
+          this.velocity[1] /= sqrt(1.5)
+          if(rock.hp<=0){
+            continue;
+          }
         }
       }
       if(m&&m2){
